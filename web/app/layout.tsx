@@ -10,8 +10,8 @@ const noto = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: "쿠폰 발송 시뮬레이터",
-  description: "받을 운전자에게만 쿠폰 알림을 보내는 선별 발송 서비스 MVP 데모",
+  title: "가는길 쿠폰 · 사장님",
+  description: "가게 근처를 지나는 운전자 중 들를 것 같은 손님에게만 쿠폰 알림을 보내는 서비스 (데모)",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

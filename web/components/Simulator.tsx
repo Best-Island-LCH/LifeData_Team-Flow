@@ -26,8 +26,10 @@ export default function Simulator() {
     [data, coupon, expiration],
   );
   const regularRate = ranked.length ? ranked.filter((d) => d.regular).length / ranked.length : 0;
+  const regularCount = ranked.filter((d) => d.regular).length;
   const ratePct = rate ?? Math.max(1, Math.round(regularRate * 100));
-  const sendCount = Math.round((ranked.length * ratePct) / 100);
+  // 처음 값(rate === null)은 단골 규칙과 정확히 같은 수를 보낸다(비율 반올림 오차 없이)
+  const sendCount = rate === null ? regularCount : Math.round((ranked.length * ratePct) / 100);
   const s = useMemo(() => summarize(ranked, sendCount), [ranked, sendCount]);
   const curve = useMemo(() => precisionCurve(ranked), [ranked]);
 

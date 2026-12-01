@@ -4,6 +4,9 @@
 주변을 지나는 모든 운전자에게 알림을 뿌리는 대신, 지금 상황에서 쿠폰을 받을 가능성이 높은 운전자만 골라 알림을 보냅니다.
 그 판단의 근거가 되는 수락 예측 모델을 설문 데이터로 만들고, 관찰에서 모델 선정까지 모든 결정을 근거와 함께 기록합니다.
 
+> **데모 사이트:** https://web-sable-seven-44.vercel.app  
+> 사장님이 쿠폰 내용·사용 기한·보낼 범위를 고르고 보내는 화면입니다. 손님을 고르는 근거(단골 규칙과의 비교, 발송 비율별 정밀도)는 [`/insight`](https://web-sable-seven-44.vercel.app/insight) 화면에 있습니다(코드: [`web/`](web/)). 지금은 학습용 교차검증 결과로 만든 임시 데이터이며, 최종 평가 뒤 평가용 114명 데이터로 바뀝니다.
+
 ## 결과 요약
 
 > 학습용 453명, 사람 단위 5-fold 교차검증 기준입니다. 평가용 114명으로 하는 최종 평가는 아직 하지 않았습니다.
@@ -296,6 +299,7 @@ Team-Flow/
 ├── Baseline_Model.ipynb         # ④⑤ 5조각 · baseline → prep/cv_folds.csv, results/
 ├── Model_Comparison.ipynb       # ⑥ 후보 모델 비교 · 조정 · 선정 → results/
 ├── features.py                  # 상호작용 컬럼 함수 (add_interactions)
+├── web/                         # 데모 사이트 (Next.js, Vercel 배포) · scripts/export_web_data.py로 데이터 생성
 ├── docs/
 │   ├── make_figures.py          # README 차트 생성 (results/*.csv → docs/figures/)
 │   └── figures/                 # README 실험 결과 차트
