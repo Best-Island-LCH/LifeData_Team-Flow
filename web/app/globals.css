@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --grid: #e3e6ea;
+  --text-1: #191919;
+  --text-2: #666666;
+  --model: #257de0;
+  --base-b: #7a7a7a;
+  --base-a: #b5b5b5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #111214;
+    --surface: #191919;
+    --surface-2: #232427;
+    --grid: #33353a;
+    --text-1: #efefef;
+    --text-2: #9c9c9c;
+    --model: #338ced;
+    --base-b: #9c9c9c;
+    --base-a: #6b6b6b;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111214;
+  --surface: #191919;
+  --surface-2: #232427;
+  --grid: #33353a;
+  --text-1: #efefef;
+  --text-2: #9c9c9c;
+  --model: #338ced;
+  --base-b: #9c9c9c;
+  --base-a: #6b6b6b;
+}
+
+@theme inline {
+  --font-sans: var(--font-noto), system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-noto), system-ui, -apple-system, "Malgun Gothic", sans-serif;
+}
