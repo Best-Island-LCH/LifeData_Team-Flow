@@ -3,7 +3,7 @@ import Simulator from "@/components/Simulator";
 
 const REPO = "https://github.com/Best-Island-LCH/LifeData_Team-Flow";
 
-export const metadata = { title: "손님 고르는 방법 · 가는길 쿠폰" };
+export const metadata = { title: "손님 고르는 방법 · 플로우 쿠폰" };
 
 export default function Insight() {
   return (

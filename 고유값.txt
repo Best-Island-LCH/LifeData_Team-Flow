@@ -1,4 +1,4 @@
-[데이터] in-vehicle-coupon-recommendation.csv  (행 12684, 열 26)
+[데이터] in-vehicle-coupon-recommendation.csv  (행 12684, 컬럼 26)
 
 [destination] 고유값 3개, 빈 문자열 0개
                    개수  비율(%)

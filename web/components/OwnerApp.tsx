@@ -440,7 +440,7 @@ function NotificationPreview({ store, offer, expiration }: { store: Store; offer
       <p className="text-center text-xs text-white/70">차량 화면 · 지금</p>
       <div className="mx-auto mt-4 max-w-sm rounded-2xl bg-white/95 p-3 text-[#191919] shadow">
         <div className="flex items-center gap-2 text-[11px] text-[#666]">
-          <span aria-hidden>{store.emoji}</span> 가는길 쿠폰 · 지금
+          <span aria-hidden>{store.emoji}</span> 플로우 쿠폰 · 지금
         </div>
         <p className="mt-1 text-sm font-bold">가는 길에 {store.name} 들러요?</p>
         <p className="text-sm">{offer || "쿠폰 내용을 입력해 주세요"}</p>
@@ -478,7 +478,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen">
       <nav className="border-b border-[var(--grid)] bg-[var(--surface)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <p className="font-bold"><span className="text-[var(--model)]">가는길</span> 쿠폰 <span className="ml-1 rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-normal text-[var(--text-2)]">사장님</span></p>
+          <p className="font-bold"><span className="text-[var(--model)]">플로우</span> 쿠폰 <span className="ml-1 rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-normal text-[var(--text-2)]">사장님</span></p>
           <Link href="/insight" className="text-sm text-[var(--text-2)] hover:underline">어떻게 손님을 고르나요?</Link>
         </div>
       </nav>
