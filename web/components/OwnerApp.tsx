@@ -6,7 +6,7 @@ import { Driver, loadDrivers, rankByScore } from "@/lib/data";
 
 // ---- 데모용 가게 (업종마다 한 곳) ----
 const STORES = [
-  { coupon: "Restaurant(<20)", name: "한끼분식", kind: "분식·간편식", emoji: "🍜", offer: "라면·김밥 세트 1,000원 할인" },
+  { coupon: "Restaurant(<20)", name: "한끼분식", kind: "분식·간편식", emoji: "🍜", offer: "라면·김밥 세트 2,000원 할인" },
   { coupon: "Coffee House", name: "모퉁이커피", kind: "카페", emoji: "☕", offer: "아메리카노 사이즈 업 무료" },
   { coupon: "Carry out & Take away", name: "바로픽업 도시락", kind: "포장 전문", emoji: "🥡", offer: "도시락 포장 시 음료 증정" },
   { coupon: "Bar", name: "골목 바", kind: "바·주점", emoji: "🍸", offer: "첫 잔 하이볼 50% 할인" },
