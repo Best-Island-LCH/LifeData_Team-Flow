@@ -1,7 +1,7 @@
 # 플로우 쿠폰: 지나가는 운전자 중 "들를 손님"에게만 보내는 쿠폰 알림
 
 가게 근처를 지나는 운전자에게 쿠폰 알림을 보낼 때, **모두에게 뿌리지 않고 받을 가능성이 높은 운전자만 골라서** 보내는 서비스입니다.
-그 판단을 맡을 수락 예측 모델을 설문 데이터로 만들었습니다. 데이터 관찰부터 모델 선정까지, 모든 결정을 근거와 함께 기록했습니다.
+그 판단을 맡을 수락 예측 모델을 설문 데이터로 만들었습니다. 데이터 관찰부터 최종 평가와 데모까지, 모든 결정을 근거와 함께 기록했습니다.
 
 > **데모 사이트:** https://web-sable-seven-44.vercel.app  
 > 사장님이 쿠폰 내용·사용 기한·보낼 범위를 고르고 보내는 화면입니다. 손님을 고르는 근거는 [`/insight`](https://web-sable-seven-44.vercel.app/insight)에 있습니다(코드: [`web/`](web/)).
@@ -29,7 +29,7 @@
 6. [결과](#6-결과)
 7. [해석: 무엇을 배웠나](#7-해석-무엇을-배웠나)
 8. [서비스로 옮기기](#8-서비스로-옮기기)
-9. [진행 상태와 다음 단계](#9-진행-상태와-다음-단계)
+9. [진행 상태](#9-진행-상태)
 10. [저장소 구조와 실행 방법](#10-저장소-구조와-실행-방법)
 
 ---
@@ -189,8 +189,8 @@ flowchart LR
 ```mermaid
 flowchart TD
     Q1["실험 1 · baseline<br/>모델 없이 할 수 있는 최선은?"] --> Q2["실험 2 · 기본 설정 비교<br/>모델이 선을 넘나? 상호작용 컬럼은 도움이 되나?"]
-    Q2 --> Q3["실험 3 · 하이퍼파라미터 조정<br/>각 모델의 제 실력은?"]
-    Q3 --> Q4["실험 4 · 조정된 모델 비교<br/>차이가 우연은 아닌가? 사장님 입장에서도 나은가?"]
+    Q2 --> Q3["실험 3 · 조정과 선정<br/>각 모델의 제 실력은? 차이가 우연은 아닌가?"]
+    Q3 --> Q4["실험 4 · 추가 조정<br/>고른 설정을 더 다듬을 여지가 있나?"]
     Q4 --> Q5["실험 5 · 추가 분석<br/>점수가 부풀려지지 않았나? 모델은 무엇을 보나?<br/>몇 명에게 보내면 좋나?"]
 ```
 
@@ -229,7 +229,9 @@ flowchart TD
 - 상호작용 컬럼은 **로지스틱에 가장 도움이 됐습니다**(+0.75%p, 5조각 중 4개). 로지스틱은 조합을 스스로 못 만들기 때문입니다.
 - 하지만 오른 폭이 조각별 흔들림보다 작아서, 조정 후에 다시 보기로 했습니다.
 
-### 실험 3. 하이퍼파라미터 조정: 각 모델의 제 실력
+### 실험 3. 조정과 선정: 각 모델의 제 실력, 그리고 차이가 진짜인가?
+
+#### 하이퍼파라미터 조정
 
 [`Model_Comparison.ipynb`](Model_Comparison.ipynb) 7번
 
@@ -245,7 +247,7 @@ flowchart TD
 - **로지스틱은 가중치를 강하게 억누를 때 가장 좋았습니다.** 109개 컬럼 중 겹치거나 쓸모가 적은 컬럼이 많다는 뜻입니다(발견 2).
 - **랜덤포레스트는 기본 설정이 이미 거의 최적이었습니다.**
 
-### 실험 4. 조정된 모델 비교: 차이가 진짜인가?
+#### 조정된 모델 비교
 
 [`Model_Comparison.ipynb`](Model_Comparison.ipynb) 8~9번
 
@@ -273,6 +275,22 @@ flowchart TD
 - 랜덤포레스트는 **다섯 업종 모두에서** 단골 규칙보다 정밀도가 높습니다(커피숍 +5.6%p, 저가 식당 +8.2%p).
 - 로지스틱은 바에서 단골 규칙보다 낮습니다(66.7% vs 67.8%).
 - 랜덤포레스트의 약점은 **중가 식당**입니다. 단골 규칙은 넘지만 로지스틱보다 2.9%p 낮습니다. 수락률이 가장 낮고 행이 가장 적은 업종입니다.
+
+### 실험 4. 추가 조정: 고른 설정을 더 다듬을 여지가 있나?
+
+[`RF_Max_Samples_Experiment.ipynb`](RF_Max_Samples_Experiment.ipynb) · [`Logistic_Regularization_Experiment.ipynb`](Logistic_Regularization_Experiment.ipynb) · [`Interaction_Experiment.ipynb`](Interaction_Experiment.ipynb) (보고서: [`docs/`](docs/))
+
+팀원이 실험 3에서 시험하지 않은 설정을 따로 시험했습니다. 판단은 실험 3과 같이 같은 조각끼리 뺀 차이와 이긴 조각 수로 했습니다.
+
+| 시험 | 결과 (같은 발송량 정밀도) | 판단 |
+|---|---|---|
+| 랜덤포레스트 `max_samples` (나무마다 쓰는 행 비율 0.3 / 0.5 / 0.7) | 73.86% / 73.95% / 74.19% vs 전체(현재) 74.14% | 가장 나은 0.7도 +0.05%p, 2/5 → **채택하지 않음** |
+| 로지스틱 L1 · ElasticNet 규제 | L1 72.4%(50칸), ElasticNet 72.6%(54칸) vs 기존 L2 72.0%(109칸) | 로지스틱 안에서는 4/5 승이지만 랜덤포레스트에는 0/5 → **모델 유지** |
+| 상호작용 컬럼 재검증 (설정 고정, 확정·후보 묶음 분리) | 랜덤포레스트 조정 설정 고정 시 확정(동승자·유효기간) +0.09%p, 후보(날씨·거리) −0.19%p | 실험 3과 같은 결론 → **넣지 않음** |
+
+- `max_samples`를 줄이면 학습 조각과 평가 조각의 ROC-AUC 차이(0.142 → 0.082)는 줄었지만 점수는 오르지 않았습니다. 외우는 정도를 줄여도 이미 얻을 것은 다 얻은 상태였습니다.
+- L1·ElasticNet은 109칸 중 절반 넘게 가중치를 0으로 만들었는데, 남은 칸은 `match_freq`·유효기간·목적지·쿠폰이었습니다. 실험 5의 중요도 결과와 같습니다.
+- 로지스틱의 `C`는 같은 5조각에서 정밀도가 가장 높은 값으로 골라 조금 낙관적일 수 있습니다. 그래도 랜덤포레스트와의 차이는 넘지 못했습니다.
 
 ### 실험 5. 추가 분석: 고른 모델을 더 들여다보기
 
@@ -340,7 +358,7 @@ flowchart TD
 - 미리 정한 기준(같은 발송량 정밀도 → ROC-AUC → 조각별 안정성 → 업종별 성능 → 설명 가능성) 1~4번에서 모두 앞섭니다.
 - 로지스틱과의 차이가 조각별 흔들림보다 커서, "차이가 작으면 단순한 쪽" 규칙은 적용되지 않았습니다.
 - 설명이 어렵다는 약점은 컬럼별 중요도(실험 5-②)로 보완했습니다.
-- 팀원이 따로 한 추가 조정 실험(로지스틱 L1·ElasticNet, 랜덤포레스트 `max_samples`, 상호작용 재검증, `jjholy_exp` 브랜치)도 이 설정을 바꾸지 않았습니다.
+- 추가 조정 실험(실험 4)도 이 설정을 바꾸지 않았습니다.
 
 ### 최종 평가 (평가용 114명, 한 번)
 
@@ -417,7 +435,7 @@ flowchart LR
 
 ---
 
-## 9. 진행 상태와 다음 단계
+## 9. 진행 상태
 
 | 단계 | 파일 | 상태 |
 |---|---|---|
@@ -425,11 +443,11 @@ flowchart LR
 | ① 정제 | [`data-cleaning.ipynb`](data-cleaning.ipynb) | 완료 |
 | ②③ 분할 · 전처리 | [`data_preprocessing.ipynb`](data_preprocessing.ipynb) | 완료 |
 | ④ 5조각 · 실험 1 baseline | [`Baseline_Model.ipynb`](Baseline_Model.ipynb) | 완료 |
-| 실험 2~4 후보 모델 비교 · 조정 · 선정 | [`Model_Comparison.ipynb`](Model_Comparison.ipynb) | 완료 |
+| 실험 2~3 후보 모델 비교 · 조정 · 선정 | [`Model_Comparison.ipynb`](Model_Comparison.ipynb) | 완료 |
 | 상호작용 컬럼 | [`features.py`](features.py) | 실험 완료, 채택하지 않음 |
+| 실험 4 추가 조정 (랜덤포레스트 `max_samples`, 로지스틱 L1·ElasticNet, 상호작용 재검증) | [`RF_Max_Samples_Experiment.ipynb`](RF_Max_Samples_Experiment.ipynb), [`Logistic_Regularization_Experiment.ipynb`](Logistic_Regularization_Experiment.ipynb), [`Interaction_Experiment.ipynb`](Interaction_Experiment.ipynb) | 완료, 설정 변경 없음 |
 | 실험 5 추가 분석 | [`Additional_Analysis.ipynb`](Additional_Analysis.ipynb) | 완료 |
 | 합성데이터 실험 | - | 하지 않기로 결정 |
-| 추가 조정 실험 (로지스틱 L1·ElasticNet, 랜덤포레스트 `max_samples`, 상호작용 재검증) | `jjholy_exp` 브랜치 | 완료, 설정 변경 없음 |
 | 최종 평가 | [`Final_Evaluation.ipynb`](Final_Evaluation.ipynb) | 완료 |
 | 데모 데이터 평가용으로 교체 | [`web/scripts/export_web_data.py`](web/scripts/export_web_data.py) `--source test` | 완료 |
 
@@ -443,13 +461,17 @@ Team-Flow/
 ├── data-cleaning.ipynb          # ① 정제 → coupon_cleaning.csv
 ├── data_preprocessing.ipynb     # ②③ 분할 · 파생 컬럼 · 인코딩 → prep/
 ├── Baseline_Model.ipynb         # ④ 5조각 · 실험 1 baseline → prep/cv_folds.csv, results/
-├── Model_Comparison.ipynb       # 실험 2~4 후보 모델 비교 · 조정 · 선정 → results/
+├── Model_Comparison.ipynb       # 실험 2~3 후보 모델 비교 · 조정 · 선정 → results/
+├── RF_Max_Samples_Experiment.ipynb          # 실험 4 랜덤포레스트 max_samples
+├── Logistic_Regularization_Experiment.ipynb # 실험 4 로지스틱 L1 · ElasticNet
+├── Interaction_Experiment.ipynb             # 실험 4 상호작용 컬럼 재검증
 ├── Additional_Analysis.ipynb    # 실험 5 추가 분석 → results/, docs/figures/
 ├── Final_Evaluation.ipynb       # 최종 평가 (평가용 114명, 한 번) → models/, results/
 ├── features.py                  # 상호작용 컬럼 함수 (add_interactions)
 ├── web/                         # 데모 사이트 (Next.js, Vercel 배포) · scripts/export_web_data.py로 데이터 생성
 ├── docs/
 │   ├── make_figures.py          # README 차트 1~5 생성 (results/*.csv → docs/figures/)
+│   ├── *_report.md              # 실험 4 보고서 3개 (max_samples, 로지스틱 규제, 상호작용)
 │   └── figures/                 # README 차트
 ├── prep/                        # (커밋 안 함) group/random × train/test, cv_folds.csv
 ├── models/                      # (커밋 안 함) 최종 모델 final_rf.joblib · 설정 final_rf_meta.json
@@ -461,11 +483,16 @@ Team-Flow/
 ```mermaid
 flowchart LR
     A[data-cleaning] --> B[data_preprocessing] --> C[Baseline_Model] --> D[Model_Comparison] --> E[Additional_Analysis] --> F[Final_Evaluation]
+    C -.선택.-> G["실험 4 노트북 3개<br/>RF_Max_Samples · Logistic_Regularization · Interaction"]
 ```
+
+실험 4 노트북 3개는 `prep/` 파일만 읽으므로 `Baseline_Model` 다음 아무 때나 실행할 수 있습니다. 다른 노트북은 이 결과를 읽지 않아서 건너뛰어도 됩니다.
 
 ```bash
 pip install pandas numpy scikit-learn matplotlib jupyter
 ```
+
+<sub>모든 노트북은 Python(Anaconda) · scikit-learn 1.7.2에서 실행했습니다. 다른 버전에서는 숫자가 조금 다르게 나올 수 있습니다.</sub>
 
 - 데이터 파일은 저장소에 없습니다(`.gitignore`의 `*.csv`). [UCI](https://archive.ics.uci.edu/dataset/603/in+vehicle+coupon+recommendation)에서 내려받아 저장소 루트에 `in-vehicle-coupon-recommendation.csv`로 두면 됩니다.
 
