@@ -45,7 +45,7 @@ export default function Insight() {
 function DataBadge() {
   return (
     <p className="mt-4 inline-block rounded-lg bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text-2)]">
-      임시 데이터: 학습용 453명의 교차검증 결과(각 운전자를 그 사람을 학습에 쓰지 않은 모델이 예측). 최종 평가 후 평가용 114명으로 바뀝니다.
+      평가용 114명 데이터: 학습용 453명으로 학습한 모델이, 학습에 한 번도 쓰지 않은 운전자 114명을 예측한 결과입니다.
     </p>
   );
 }

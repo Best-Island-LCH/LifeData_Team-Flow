@@ -5,7 +5,7 @@
 
 > **데모 사이트:** https://web-sable-seven-44.vercel.app  
 > 사장님이 쿠폰 내용·사용 기한·보낼 범위를 고르고 보내는 화면입니다. 손님을 고르는 근거는 [`/insight`](https://web-sable-seven-44.vercel.app/insight)에 있습니다(코드: [`web/`](web/)).
-> 지금은 학습용 교차검증 결과로 만든 임시 데이터이며, 곧 평가용 데이터로 바뀝니다.
+> 화면의 운전자는 학습에 쓰지 않은 평가용 114명이고, 점수는 최종 모델(학습용 453명으로 학습)의 예측입니다.
 
 ### 한눈에 보기
 
@@ -431,9 +431,7 @@ flowchart LR
 | 합성데이터 실험 | - | 하지 않기로 결정 |
 | 추가 조정 실험 (로지스틱 L1·ElasticNet, 랜덤포레스트 `max_samples`, 상호작용 재검증) | `jjholy_exp` 브랜치 | 완료, 설정 변경 없음 |
 | 최종 평가 | [`Final_Evaluation.ipynb`](Final_Evaluation.ipynb) | 완료 |
-
-**다음 단계**
-- **데모 데이터 교체:** 데모 사이트 숫자를 평가용 기준으로 바꿉니다(`python web/scripts/export_web_data.py --source test`).
+| 데모 데이터 평가용으로 교체 | [`web/scripts/export_web_data.py`](web/scripts/export_web_data.py) `--source test` | 완료 |
 
 ---
 
