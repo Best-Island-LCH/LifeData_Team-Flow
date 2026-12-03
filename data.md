@@ -339,7 +339,7 @@ df["match_freq"] = df.apply(lambda r: r[coupon_to_freq_col[r["coupon"]]], axis=1
 
 | 쿠폰 | 1d | 2h | 차이 |
 |---|---|---|---|
-| Restaurant(<20) | 83.2% | 58.9% | 24.3%p |
+| Restaurant(<20) | 83.2% | 58.9% | 24.2%p |
 | Restaurant(20-50) | 52.1% | 29.9% | 22.2%p |
 | Coffee House | 58.4% | 43.2% | 15.2%p |
 | Carry out | 78.2% | 66.4% | 11.8%p |
